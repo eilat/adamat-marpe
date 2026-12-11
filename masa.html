@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אדמת מרפא · מסע בגינה</title>
+<meta name="claude:search" content="Hebrew landing page prototype for a healing-plants garden, told as a walk: the visitor moves right to left through full-screen stations (the garden, workshops, company fun days, community, team, about, contact). A path bar at the bottom shows the stations and progress. Swipe on phones, wheel or arrows on desktop.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: an unhurried walk through the garden, one station at a time.
+IDEA: a garden path. The page moves right to left like turning pages of a walking map.
+PICTURE: full-screen stations, photos of the beds, a path line at the bottom with a marker per station.
+COLOUR and TYPE: white ground, olive for the company station, logo blue for links; Frank Ruhl Libre large, Assistant body.
+LAYOUT: one horizontal track of 100vw panels with snap; inside each, photo and text side by side, stacked on phones.
+*/
+:root{--ink:#1F2A17;--mut:#5A6452;--ol:#3E5A1E;--ol2:#2F4716;--leaf:#9DC03C;--line:#E6E9E0;--soft:#F5F7F1;--tint:#EEF4E2;--blue:#2F6EB5;--pad:max(5vw,20px);--top:64px;--path:76px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Assistant",system-ui,sans-serif;overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;font-size:16px}
+.btn.pri{background:var(--ol);color:#fff}.btn.pri:hover{background:var(--ol2)}
+.btn.sec{background:#fff;border-color:var(--ink);color:var(--ink)}
+.btn.blue{background:#fff;border-color:var(--blue);color:var(--blue)}
+.btn.wa{background:#25D366;color:#0b2e16}
+.btn.light{background:#fff;color:var(--ol)}
+.ico{width:20px;height:20px;fill:currentColor;flex:none}
+.note{font-size:13px;color:var(--mut)}
+.kick{font-weight:700;color:var(--ol);font-size:15px;margin-bottom:8px;display:block}
+.ph{position:relative;overflow:hidden;background:#DCE6C8;border-radius:22px}
+.ph>svg,.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;height:var(--top);z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+.top .logo{height:50px;width:auto}
+.top .shop{justify-self:end;color:var(--blue);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.top .shop svg{width:20px;height:20px}
+.top .other{font-size:14px;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}
+
+/* the track */
+.track{position:fixed;top:var(--top);bottom:var(--path);inset-inline:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.st{flex:0 0 100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;position:relative}
+.in{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,4vh,48px) var(--pad)}
+.in .ph{height:min(66vh,620px)}
+.txt p{color:var(--mut);max-width:32em}
+.st .num{position:absolute;bottom:14px;left:var(--pad);font-size:13px;color:var(--mut)}
+
+/* station 1: gate */
+.gate{color:#fff}
+.gate .bg{position:absolute;inset:0}
+.gate .bg>img,.gate .bg>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gate::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(10,16,6,.62) 0%,rgba(10,16,6,.25) 70%)}
+.gate .g{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);max-width:1000px}
+.gate h1{font-size:clamp(40px,6.4vw,88px);font-weight:900;color:#fff}
+.gate h1 span{display:block}
+.gate p{font-size:clamp(18px,2vw,22px);margin:16px 0 28px;max-width:28em;opacity:.95}
+.swipe{display:inline-flex;align-items:center;gap:12px;font-weight:700;background:rgba(255,255,255,.95);color:var(--ink);border:0;border-radius:99px;padding:12px 22px;cursor:pointer;min-height:48px;align-self:flex-start}
+.swipe svg{width:22px;height:22px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-6px)}}
+
+/* station 2: garden */
+.three{display:grid;gap:14px;margin-top:22px}
+.three a{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:64px}
+.three a:hover{background:var(--soft)}
+.three b{font-family:"Frank Ruhl Libre";font-size:22px}
+.three span{color:var(--mut);font-size:15px}
+.three i{font-style:normal;color:var(--ol);font-weight:700}
+
+/* station 3: workshops */
+.ws{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ev{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.ev .ph{height:150px!important;border-radius:0}
+.ev .date{position:absolute;top:10px;right:10px;z-index:2;background:#fff;border-radius:12px;padding:6px 10px;line-height:1;text-align:center;font-family:"Frank Ruhl Libre"}
+.ev .date b{display:block;font-size:22px}.ev .date small{font-size:13px}
+.ev .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev h3{font-size:20px}
+.ev .meta{font-size:14px;color:var(--mut)}
+.ev .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.ev .btn{padding:8px 10px;min-height:44px;font-size:15px}
+.full{align-self:start;background:#FBE9E5;color:#8C1D0F;font-weight:700;font-size:12px;border-radius:99px;padding:2px 10px}
+
+/* station 4: companies (olive field) */
+.co{background:var(--ol);color:#fff}
+.co h2,.co h3{color:#fff}
+.co .txt p{color:rgba(255,255,255,.86)}
+.co .kick{color:var(--leaf)}
+.line{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.line::before{content:"";position:absolute;top:15px;inset-inline:12px;height:2px;background:rgba(255,255,255,.3)}
+.line li{position:relative;padding-inline-end:12px}
+.line .t{display:inline-block;background:var(--ol);border:1.5px solid var(--leaf);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700;font-size:14px;position:relative}
+.line b{display:block;margin-top:10px;font-size:17px}
+.line span{display:block;font-size:14px;color:rgba(255,255,255,.8)}
+.take{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.take span{border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 12px;font-size:14px}
+.badge{display:inline-block;background:rgba(157,192,60,.2);color:var(--leaf);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px;margin-bottom:12px}
+
+/* station 5: community */
+.grow{border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:20px 0}
+.grow h3{font-size:22px;margin-bottom:8px}
+.grow dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.grow dt{font-weight:700}.grow dd{margin:0;color:var(--mut)}
+.join{display:flex;gap:8px;flex-wrap:wrap}
+.join input{flex:1 1 220px;font-size:16px;padding:12px 18px;border-radius:99px;border:1.5px solid #C9CFBF;min-height:48px}
+.nlmsg{display:none;font-weight:700;color:var(--ol);margin-top:8px}.nlmsg.show{display:block}
+
+/* station 6: team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;text-align:center}
+.person .c{width:min(170px,80%);aspect-ratio:1;border-radius:50%;background:var(--tint);margin:0 auto 12px;display:grid;place-items:center}
+.person .c svg{width:42%;color:var(--leaf)}
+.person h3{font-size:22px}
+.person p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.solo{grid-template-columns:1fr;text-align:center;justify-items:center;align-content:center}
+.solo .txt p{margin-inline:auto}
+
+/* station 7: about */
+blockquote{font-family:"Frank Ruhl Libre";font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin:20px 0;padding-inline-start:18px;border-inline-start:3px solid var(--leaf)}
+
+/* station 8: contact */
+.info{display:grid;gap:12px;margin:20px 0}
+.info .r{display:flex;gap:12px;align-items:center}
+.info .r .ico{color:var(--ol)}
+.soc{display:flex;gap:10px}
+.soc a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.end{margin-top:18px;font-size:14px;color:var(--mut)}
+
+/* path bar */
+.path{position:fixed;inset:auto 0 0;height:var(--path);z-index:20;background:#fff;border-top:1px solid var(--line);padding:0 var(--pad);display:flex;align-items:center;gap:14px}
+.path .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;cursor:pointer;flex:none;font-size:18px}
+.path .arr:disabled{opacity:.3;cursor:default}
+.stops{flex:1;position:relative;display:flex;justify-content:space-between;align-items:flex-start;height:46px}
+.stops::before,.stops .fill{content:"";position:absolute;top:9px;right:8px;left:8px;height:2px;background:var(--line)}
+.stops .fill{left:auto;width:0;background:var(--leaf);transition:width .4s}
+.stops button{position:relative;z-index:1;background:none;border:0;padding:0;cursor:pointer;display:grid;justify-items:center;gap:4px;min-width:44px;color:var(--mut);font-size:13px;font-weight:600}
+.stops button i{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #C9CFBF;transition:all .3s}
+.stops button.done i{border-color:var(--leaf);background:var(--leaf)}
+.stops button.on{color:var(--ol)}
+.stops button.on i{border-color:var(--ol);background:#fff;box-shadow:0 0 0 4px var(--tint)}
+.here{display:none;font-weight:700;color:var(--ol)}
+
+/* whatsapp + dialog */
+.wa-float{position:fixed;bottom:calc(var(--path) + 14px);left:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 28px);max-height:calc(100% - 28px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,25,15,.5)}
+.dlg{padding:26px;position:relative}
+.dlg h3{font-size:26px;margin:0 0 4px;padding-left:48px}
+.dlg .x{position:absolute;top:12px;left:12px;width:44px;height:44px;border:0;background:var(--soft);border-radius:50%;cursor:pointer;font-size:20px}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select,.field textarea{font-size:16px;padding:11px 14px;min-height:48px;border-radius:12px;border:1.5px solid #C9CFBF;background:#fff;width:100%}
+.field textarea{min-height:80px}
+.field .err{color:#B3261E;font-size:14px;display:none}
+.field.bad input{border-color:#B3261E}.field.bad .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.formmsg{display:none;padding:12px 14px;border-radius:12px;margin-top:10px;font-weight:600;background:var(--tint);color:var(--ol2)}.formmsg.show{display:block}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* tablet */
+@media(max-width:1000px){
+ .cards{grid-template-columns:1fr 1fr}
+ .cards .ev:nth-child(3){display:none}
+}
+/* phone: stations stack inside, each scrolls on its own */
+@media(max-width:700px){
+ :root{--top:58px;--path:64px}
+ body{font-size:16.5px}
+ .top .logo{height:42px}
+ .top .other span{display:none}
+ .in,.ws{grid-template-columns:1fr;align-content:start;gap:18px;padding-top:18px;padding-bottom:28px}
+ .in .ph{height:34vh;order:-1}
+ .gate .g{justify-content:flex-end;padding-bottom:40px}
+ .cards{grid-template-columns:1fr}
+ .cards .ev:nth-child(3){display:flex}
+ .ev{flex-direction:row}
+ .ev .ph{height:auto!important;width:112px;flex:none}
+ .ev .date{top:8px;right:8px;padding:4px 8px}.ev .date b{font-size:18px}
+ .line{grid-template-columns:1fr;gap:14px}
+ .line::before{top:12px;bottom:12px;right:30px;left:auto;width:2px;height:auto}
+ .line li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+ .line b{margin-top:0}
+ .team{grid-template-columns:1fr;gap:20px}
+ .person{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;text-align:right}
+ .person .c{width:90px;margin:0}
+ .stops span{display:none}
+ .stops{height:24px;align-items:center}
+ .stops::before,.stops .fill{top:11px}
+ .stops button{min-width:28px}
+ .stops button i{width:16px;height:16px}
+ .here{display:block;position:absolute;top:-30px;right:var(--pad);background:#fff;border-radius:99px;padding:2px 12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+ .path .arr{width:40px;height:40px}
+ .row2{grid-template-columns:1fr}
+ .wa-float{width:52px;height:52px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="lotus" viewBox="0 0 120 110"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M60 104C40 80 40 40 60 6C80 40 80 80 60 104Z"/><path d="M60 104C30 92 14 62 16 26C44 40 60 70 60 104Z"/><path d="M60 104C90 92 106 62 104 26C76 40 60 70 60 104Z"/><path d="M60 104C30 104 8 88 2 62C28 62 50 80 60 104Z"/><path d="M60 104C90 104 112 88 118 62C92 62 70 80 60 104Z"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2c-.3 0-1.4-.2-2.6-.2C11.8 2 10 3.6 10 6.4V8H7v3.6h3V22h4V11.6h3l.5-3.6H14z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.1 2.3 2.3 4.1 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.8 2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.8-.2 5.6-2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.8-2-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6M9 14v3M15 14v3M12 14v3"/></g></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <a class="other" href="index.html">→ קונספט 1<span>: דף גלילה</span></a>
+ <img class="logo" src="assets/logo.png" alt="אדמת מרפא Healing Earth">
+ <a class="shop" data-shop href="#"><svg><use href="#i-basket"/></svg><span>לחנות</span></a>
+</header>
+
+<main class="track" id="track" tabindex="0" aria-label="מסע בגינה: החליקו או השתמשו בחיצים">
+
+ <section class="st gate" data-name="התחלה" aria-label="פתיחה">
+  <div class="bg" data-img="hero" data-v="0"></div>
+  <div class="g">
+   <h1><span>אדמה שמרפאה.</span> <span>אנשים שצומחים יחד.</span></h1>
+   <p>בואו לטייל איתנו בגינת צמחי המרפא: תחנה אחרי תחנה, מהערוגות ועד הקהילה.</p>
+   <button class="swipe" data-go="1">יוצאים לדרך <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  </div>
+ </section>
+
+ <section class="st" data-name="הגינה" aria-label="מה קורה כאן">
+  <div class="in">
+   <div class="ph" data-img="tour" data-v="2"></div>
+   <div class="txt">
+    <span class="kick">תחנה 1 · מה קורה כאן</span>
+    <h2>גינה חיה של צמחי מרפא</h2>
+    <p>ערוגות של מרווה, מליסה, לואיזה וקלנדולה, ירקות אורגניים לפי העונה, ואנשים שאוהבים ללמד.</p>
+    <div class="three">
+     <a href="#" data-go="2"><b>סדנאות</b><span>חליטות, שתילה, עבודה בערוגות</span><i>←</i></a>
+     <a data-wa="היי, אשמח לתאם סיור בגינה" href="#"><b>סיורים</b><span>הליכה מודרכת בין הערוגות</span><i>←</i></a>
+     <a data-shop href="#"><b>מהגינה הביתה</b><span>ירקות ושתילים בחנות</span><i>↗</i></a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="st" data-name="סדנאות" aria-label="סדנאות קרובות">
+  <div class="in ws">
+   <div class="txt">
+    <span class="kick">תחנה 2 · הסדנאות הקרובות</span>
+    <h2>מה קורה החודש</h2>
+    <p>כל סדנה פתוחה להרשמה אישית, ואפשר להזמין אותה גם כיום פרטי לצוות. <span class="note">(סדנאות לדוגמה)</span></p>
+   </div>
+   <div class="cards" id="cards"></div>
+  </div>
+ </section>
+
+ <section class="st co" data-name="לחברות" aria-label="ימי כיף לחברות">
+  <div class="in">
+   <div class="ph" data-img="workshop" data-v="1"></div>
+   <div class="txt">
+    <span class="badge">היו מהראשונים</span>
+    <span class="kick">תחנה 3 · ימי כיף לחברות</span>
+    <h2>יום לצוות, עם הידיים באדמה</h2>
+    <p>אנחנו בונים עכשיו את הימים הראשונים לצוותים, ומתאימים כל יום לקבוצה.</p>
+    <ol class="line">
+     <li><span class="t ltr">09:30</span><div><b>מגיעים</b><span>חליטה מהגינה</span></div></li>
+     <li><span class="t ltr">10:00</span><div><b>סיור מודרך</b><span>בין הערוגות</span></div></li>
+     <li><span class="t ltr">11:00</span><div><b>סדנה</b><span>לפי בחירתכם</span></div></li>
+     <li><span class="t ltr">12:30</span><div><b>הביתה</b><span>עם צמח וסל ירקות</span></div></li>
+    </ol>
+    <div class="take"><span>שתיל צמח מרפא</span><span>סל ירקות מהגינה</span><span>תערובת חליטה</span></div>
+    <button class="btn light" data-form>בואו נתכנן יום לצוות שלכם</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="st" data-name="קהילה" aria-label="הקהילה">
+  <div class="in">
+   <div class="ph" data-img="season" data-v="4"></div>
+   <div class="txt">
+    <span class="kick">תחנה 4 · הקהילה</span>
+    <h2>קהילה שצומחת מהאדמה</h2>
+    <p>מי שהגיע לסדנה, צוותים שחזרו עם המשפחה, ושכנים שבאים לסל ירקות.</p>
+    <div class="grow"><h3>מה צומח החודש</h3><dl><dt>בערוגות</dt><dd>מרווה, מליסה, קלנדולה ונענע</dd><dt>בסל</dt><dd>עלים ירוקים, סלק, שומר וכוסברה</dd><dt>בדרך</dt><dd>סדנת חליטות חורף ונטיעות לט״ו בשבט</dd></dl></div>
+    <form class="join" novalidate><label class="sr" for="nle">אימייל</label><input id="nle" type="email" placeholder="האימייל שלך" autocomplete="email"><button class="btn pri">הצטרפו לקהילה</button></form>
+    <div class="nlmsg" role="status">תודה! ברוכים הבאים לקהילה.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="st" data-name="הצוות" aria-label="הצוות">
+  <div class="in solo">
+   <div class="txt">
+    <span class="kick">תחנה 5 · הצוות</span>
+    <h2>מי שמגדלים ומדריכים</h2>
+    <p>האנשים שתפגשו בסדנאות, בסיורים ובימי הצוות.</p>
+    <div class="team" id="team"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="st" data-name="אודות" aria-label="אודות">
+  <div class="in">
+   <div class="ph" data-img="about" data-v="5"></div>
+   <div class="txt">
+    <span class="kick">תחנה 6 · אודות</span>
+    <h2>ברוכים הבאים לאדמת מרפא</h2>
+    <p>קהילה הפוסעת בדרך של ריפוי והחלמה באמצעות צמחים מרפאים ויחסי גומלין עם האדמה. אנחנו כאן כדי ללמוד יחד, ולהפיץ את הידע הטמון בצמחים, הלכה למעשה, בחיי היומיום.</p>
+    <blockquote>"כדי ליצור שינויים באורחות חיים נדרשת התמדה לצד סבלנות, חסד וחמלה."</blockquote>
+    <p><b style="color:var(--ink)">באהבה רבה, צוות אדמת מרפא</b> · <a href="https://plants-heal.com/he/home" target="_blank" rel="noopener" style="color:var(--ol);font-weight:700">צמחים מרפאים ↗</a></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="st" data-name="צור קשר" aria-label="צור קשר">
+  <div class="in">
+   <div class="ph" data-img="map" data-v="6"></div>
+   <div class="txt">
+    <span class="kick">התחנה האחרונה · צור קשר</span>
+    <h2>בואו לבקר</h2>
+    <p>הכי מהר בוואטסאפ. סיורים וימי צוות בתיאום מראש.</p>
+    <div class="info">
+     <div class="r"><svg class="ico"><use href="#i-pin"/></svg><span>הכתובת תעודכן · <a href="#">Waze</a> · <a href="#">Google Maps</a></span></div>
+     <div class="r"><svg class="ico"><use href="#i-phone"/></svg><span class="ltr">050-000-0000</span></div>
+     <div class="r"><svg class="ico"><use href="#i-mail"/></svg><span class="ltr">hello@example.com</span></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+     <a class="btn wa" data-wa="היי, הגעתי מהאתר של אדמת מרפא ואשמח לשמוע עוד" href="#"><svg class="ico"><use href="#i-wa"/></svg>כתבו לנו</a>
+     <div class="soc"><a href="#" aria-label="פייסבוק"><svg class="ico"><use href="#i-fb"/></svg></a><a href="#" aria-label="אינסטגרם"><svg class="ico"><use href="#i-ig"/></svg></a></div>
+    </div>
+    <p class="end">© אדמת מרפא · <a href="#">הצהרת נגישות</a> · <a href="#">מדיניות פרטיות</a> · <button data-go="0" style="background:none;border:0;color:var(--ol);font-weight:700;cursor:pointer;padding:8px 0">חזרה להתחלה →</button></p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<nav class="path" aria-label="תחנות המסע">
+ <button class="arr" id="prev" aria-label="התחנה הקודמת">→</button>
+ <div class="stops" id="stops"><span class="fill" id="fill"></span></div>
+ <button class="arr" id="next" aria-label="התחנה הבאה">←</button>
+ <span class="here" id="here"></span>
+</nav>
+
+<a class="wa-float" data-wa="היי, הגעתי מהאתר של אדמת מרפא ואשמח לשמוע עוד" href="#" aria-label="דברו איתנו בוואטסאפ"><svg><use href="#i-wa"/></svg></a>
+
+<dialog id="dlg"><form class="dlg" id="coform" novalidate>
+ <button type="button" class="x" aria-label="סגירה">×</button>
+ <h3>יום לצוות שלכם</h3>
+ <p style="margin:0 0 16px;color:var(--mut)">השאירו פרטים ונחזור אליכם עם הצעה.</p>
+ <div class="field"><label for="c-o">שם החברה *</label><input id="c-o" name="o" autocomplete="organization"><span class="err">נא למלא שם חברה</span></div>
+ <div class="row2">
+  <div class="field"><label for="c-n">איש קשר *</label><input id="c-n" name="n" autocomplete="name"><span class="err">נא למלא שם</span></div>
+  <div class="field"><label for="c-p">טלפון *</label><input id="c-p" name="p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"><span class="err">נא להזין מספר טלפון תקין</span></div>
+ </div>
+ <div class="row2">
+  <div class="field"><label for="c-s">מספר משתתפים</label><select id="c-s" name="s"><option>עד 15</option><option selected>15 עד 30</option><option>30 עד 60</option><option>מעל 60</option></select></div>
+  <div class="field"><label for="c-w">איזו סדנה?</label><select id="c-w" name="w"><option value="">עוד לא יודעים</option></select></div>
+ </div>
+ <div class="field"><label for="c-m">משהו שחשוב לנו לדעת</label><textarea id="c-m" name="m"></textarea></div>
+ <button class="btn pri" type="submit" style="width:100%">שליחה</button>
+ <div class="formmsg" role="status"></div>
+</form></dialog>
+
+<script>
+{
+/* ===== להחלפה: תמונות, וואטסאפ, חנות, סדנאות וצוות ===== */
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+(w||1200)+'&q=70';
+const IMAGES={hero:U('1784137817176-7095191f5c55',2400),workshop:U('1611843467160-25afb8df1074'),tour:U('1591857177580-dc82b9ac4e1e'),season:U('1584479898061-15742e14f50d'),about:U('1601001815894-4bb6c81416d7'),map:'',ev1:U('1624295887442-f5791f74e6c1',600),ev2:U('1461354464878-ad92f492a5a0',600),ev3:U('1523348837708-15d4a09cfac2',600)};
+const WA_NUM='972500000000';
+const SHOP='https://example.com/shop';
+const EVENTS=[
+ {id:1,d:'18',m:'דצמ׳',title:'סדנת חליטות חורף',time:'שישי · 10:00–12:30',price:'180 ₪',full:false},
+ {id:2,d:'27',m:'דצמ׳',title:'סיור צמחי מרפא בגינה',time:'שבת · 10:00–11:30',price:'50 ₪',full:false},
+ {id:3,d:'23',m:'ינו׳',title:'ט״ו בשבט: נטיעה וחליטות',time:'שבת · 10:00–13:00',price:'70 ₪',full:true}
+];
+const TEAM=[{n:'בת׳ ברייר',r:'נטרופתית והרבליסטית קלינית'},{n:'זמיר זמר',r:'מטפל ברפואה סינית ומדריך טאי צ׳י וצ׳י גונג'},{n:'סער מסלר',r:'מטפל שיאצו ומטפל בטבע תרפיה'}];
+
+const wa=t=>'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* stand-in drawing of a field with garden beds, until real photos arrive */
+function beds(v){
+ const P=[['#CFE0F0','#EAF2F8','#B9CF8E','#7E9A4E'],['#F4E3C4','#FBF1DE','#C4CE90','#8A9A55'],['#DDE9D2','#F2F6EC','#A9C77A','#6E8F3E'],['#E8EFD9','#F7FAF0','#B5CC86','#7A9548'],['#F2E2CC','#FAF2E6','#BFCB8C','#85984F'],['#D9E6EE','#EEF4F7','#ADC67E','#708F42'],['#E9EDE3','#F6F8F2','#C6D2B0','#9AAA80']][v%7];
+ const W=1200,H=700,hz=v===6?0:250+(v%3)*30,vx=600+((v*137)%300-150);
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk${v}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient><linearGradient id="gr${v}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[2]}"/><stop offset="1" stop-color="${P[3]}"/></linearGradient></defs>`;
+ if(v===6){ // map
+  s+=`<rect width="${W}" height="${H}" fill="#EEF1E8"/><g stroke="#fff" stroke-width="22" fill="none"><path d="M0 420C300 380 500 470 1200 300"/><path d="M420 0C460 250 380 500 520 700"/></g><g stroke="#DDE3D2" stroke-width="2" fill="none"><path d="M0 150h1200M0 560h1200M200 0v700M900 0v700"/></g><circle cx="560" cy="360" r="20" fill="#3E5A1E"/><circle cx="560" cy="360" r="7" fill="#fff"/></svg>`;return s;
+ }
+ s+=`<rect width="${W}" height="${H}" fill="url(#sk${v})"/>`;
+ s+=`<path d="M0 ${hz+10}C200 ${hz-40} 420 ${hz-10} 640 ${hz-30}S1050 ${hz-60} 1200 ${hz-20}V${H}H0Z" fill="#9DB27A" opacity=".55"/>`;
+ for(let i=0;i<7;i++){const x=((i*173+v*61)%1300)-50,r=26+((i*7+v)%4)*10;s+=`<circle cx="${x}" cy="${hz-r*.4}" r="${r}" fill="#6D8A45" opacity=".8"/><circle cx="${x+r*.6}" cy="${hz-r*.9}" r="${r*.7}" fill="#7E9C52" opacity=".85"/>`}
+ s+=`<rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#gr${v})"/>`;
+ const n=7;for(let i=0;i<n;i++){
+  const f0=(i-0.5*(n-1))/(n-1),bw=.09,gx=x=>vx+(x)*(H-hz)*2.6;
+  const xl=f0-bw,xr=f0+bw,yb=H+40;
+  const p=(f,y)=>{const t=(y-hz)/(H-hz);return vx+f*W*1.6*t};
+  const yt=hz+6;
+  s+=`<path d="M${p(xl,yt)} ${yt}L${p(xr,yt)} ${yt}L${p(xr,yb)} ${yb}L${p(xl,yb)} ${yb}Z" fill="#6B4E33"/>`;
+  s+=`<path d="M${p(xl,yt)} ${yt}L${p(xl+.012,yt)} ${yt}L${p(xl+.012,yb)} ${yb}L${p(xl,yb)} ${yb}Z" fill="#8A6A47"/>`;
+  for(let k=0;k<14;k++){const t=(k+1)/15,y=hz+6+(H-hz)*Math.pow(t,1.6),rr=2+16*Math.pow(t,1.6);
+   for(const c of [-.45,.45]){const f=f0+c*bw*1.1;const x=p(f,y);const col=['#6FA33A','#8DBB46','#5C8F2E','#A3C85A'][(k+i+v)%4];s+=`<ellipse cx="${x}" cy="${y-rr*.4}" rx="${rr*1.15}" ry="${rr*.8}" fill="${col}"/>`}}
+ }
+ s+=`<rect width="${W}" height="${H}" fill="#fff" opacity=".06"/></svg>`;return s;
+}
+const pic=(key,v)=>IMAGES[key]?`<img src="${esc(IMAGES[key])}" alt="" data-v="${v}">`:beds(v);
+
+document.getElementById('cards').innerHTML=EVENTS.map((e,i)=>`<article class="ev"><div class="ph">${pic('ev'+e.id,i+1)}<div class="date"><b class="ltr">${esc(e.d)}</b><small>${esc(e.m)}</small></div></div><div class="body">${e.full?'<span class="full">אזלו המקומות</span>':''}<h3>${esc(e.title)}</h3><div class="meta">${esc(e.time)} · <b>${esc(e.price)}</b></div><div class="acts">${e.full?`<a class="btn sec" href="${wa('היי, אשמח להיכנס לרשימת ההמתנה ל'+e.title)}" target="_blank" rel="noopener">המתנה</a>`:`<a class="btn pri" href="${wa('היי, אשמח להירשם ל'+e.title+' ('+e.d+' '+e.m+')')}" target="_blank" rel="noopener">הרשמה</a>`}<button class="btn blue" data-form="${e.id}">לחברה</button></div></div></article>`).join('');
+document.getElementById('team').innerHTML=TEAM.map(t=>`<div class="person"><div class="c"><svg viewBox="0 0 120 110" aria-hidden="true"><use href="#lotus"/></svg></div><div><h3>${esc(t.n)}</h3><p>${esc(t.r)}</p></div></div>`).join('');
+document.querySelectorAll('[data-img]').forEach(el=>el.insertAdjacentHTML('afterbegin',pic(el.dataset.img,+el.dataset.v||0)));
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.v!==undefined&&!i.dataset.f){i.dataset.f=1;i.insertAdjacentHTML('afterend',beds(+i.dataset.v));i.remove()}},true);
+document.querySelectorAll('img[data-v]').forEach(i=>{if(i.complete&&i.naturalWidth===0)i.dispatchEvent(new Event('error'))});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('[data-shop]').forEach(a=>{a.href=SHOP;a.target='_blank';a.rel='noopener'});
+
+/* ===== the walk ===== */
+const track=document.getElementById('track'),sts=[...track.querySelectorAll('.st')];
+const stops=document.getElementById('stops'),fill=document.getElementById('fill'),here=document.getElementById('here');
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+stops.insertAdjacentHTML('beforeend',sts.map((s,i)=>`<button data-go="${i}" aria-label="${esc(s.dataset.name)}"><i></i><span>${esc(s.dataset.name)}</span></button>`).join(''));
+const dots=[...stops.querySelectorAll('button')];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(sts.length-1,i));sts[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const mark=i=>{cur=i;dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i);d.toggleAttribute('aria-current',k===i)});
+ fill.style.width=`calc(${i/(sts.length-1)} * (100% - 16px))`;here.textContent=sts[i].dataset.name;prev.disabled=i===0;next.disabled=i===sts.length-1};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(sts.indexOf(e.target))}),{root:track,threshold:.55});
+sts.forEach(s=>io.observe(s));mark(0);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(+b.dataset.go)}});
+prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+/* RTL: left arrow moves forward */
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(e.key==='ArrowLeft'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+/* mouse wheel: scroll a station's own content first, then step to the next station */
+let lock=0;
+track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const s=sts[cur],d=e.deltaY;
+ const canScroll=d>0?s.scrollTop+s.clientHeight<s.scrollHeight-2:s.scrollTop>0;if(canScroll)return;
+ e.preventDefault();const now=Date.now();if(now<lock||Math.abs(d)<4)return;lock=now+750;go(cur+(d>0?1:-1))},{passive:false});
+
+/* company form */
+const dlg=document.getElementById('dlg'),cf=document.getElementById('coform'),ws=cf.elements.w;
+EVENTS.forEach(e=>ws.insertAdjacentHTML('beforeend',`<option value="${e.id}">${esc(e.title)}</option>`));
+ws.insertAdjacentHTML('beforeend','<option value="custom">יום מותאם אישית</option>');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-form]');if(!b)return;ws.value=b.dataset.form||'';cf.querySelector('.formmsg').classList.remove('show');dlg.showModal()});
+dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+cf.addEventListener('submit',ev=>{ev.preventDefault();let ok=true;
+ const chk=(name,test)=>{const i=cf.elements[name],fl=i.closest('.field'),good=test(i.value.trim());fl.classList.toggle('bad',!good);if(!good&&ok){i.focus();ok=false}};
+ chk('o',v=>v.length>1);chk('n',v=>v.length>1);chk('p',v=>/^[0-9+\-\s]{9,}$/.test(v));
+ const m=cf.querySelector('.formmsg');if(!ok){m.classList.remove('show');return}
+ m.textContent='תודה! נחזור אליכם עם הצעה בהקדם. (בפרוטוטייפ הטופס לא נשלח בפועל)';m.classList.add('show');cf.reset()});
+
+/* newsletter */
+document.querySelectorAll('form.join').forEach(n=>n.addEventListener('submit',e=>{e.preventDefault();const i=n.querySelector('input');
+ if(!/^\S+@\S+\.\S+$/.test(i.value.trim())){i.setCustomValidity('נא להזין אימייל תקין');i.reportValidity();i.setCustomValidity('');return}
+ n.style.display='none';n.nextElementSibling.classList.add('show')}));
+}
+</script>
+</body>
+</html>

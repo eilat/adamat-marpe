@@ -21,7 +21,7 @@
 */
 :root{color-scheme:light;--ink:#1F2A17;--mut:#5A6452;--ol:#3E5A1E;--ol2:#2F4716;--leaf:#9DC03C;--line:#E6E9E0;--soft:#F5F7F1;--tint:#EEF4E2;--blue:#2F6EB5;--pad:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--hh,130px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh,90px) + 56px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Assistant",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
@@ -50,19 +50,23 @@ h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
 .ph{position:relative;overflow:hidden;background:#DCE6C8;border-radius:20px}
 .ph>svg,.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* ===== header: big logo + anchors ===== */
-.hdr{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-block:12px;transition:padding .25s}
-.bar .end{justify-self:end}
-.logo{height:108px;width:auto;transition:height .25s}
-.hdr.small .logo{height:54px}.hdr.small .bar{padding-block:6px}
-.veg{display:inline-flex;align-items:center;gap:8px;color:var(--blue);border:1.5px solid var(--blue);border-radius:99px;padding:9px 18px;font-weight:400;text-decoration:none;min-height:44px;white-space:nowrap}
-.veg:hover{background:#EEF3FA}
-.veg svg{width:20px;height:20px}
-.anchors{display:flex;justify-content:center;gap:2px;border-top:1px solid var(--line);padding:6px 0}
-.anchors a{flex:none;text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:600;color:var(--mut);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
-.anchors a:hover{color:var(--ink);background:var(--soft)}
-.anchors a.on{color:var(--ol);background:var(--tint)}
+/* ===== header: logo in a circle that dips below the white bar, links on both sides ===== */
+.hdr{position:sticky;top:0;z-index:50;background:#fff;height:84px;transition:height .25s}
+.hdr .wrap{height:100%}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 172px minmax(0,1fr);grid-template-rows:100%;align-items:center;height:100%;gap:16px}
+.nav{display:flex;gap:2px;align-items:center}
+.nav.r{justify-content:flex-start}.nav.l{justify-content:flex-end}
+.nav a{text-decoration:none;padding:9px 12px;border-radius:99px;font-weight:600;color:var(--mut);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a.on{color:var(--ol);background:var(--tint)}
+.nav a.shop{color:var(--blue);font-weight:500}
+.nav a.shop svg{width:18px;height:18px}
+.disc{justify-self:center;align-self:start;margin-top:8px;width:172px;height:172px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 18px -10px rgba(31,42,23,.25);transition:width .25s,height .25s,margin .25s;position:relative;z-index:2}
+.disc img{width:76%;height:auto}
+.hdr.small{height:64px}
+.hdr.small .disc{width:104px;height:104px;margin-top:4px}
+.menubtn,.mshop{display:none}
+.mnav{display:none}
 
 /* ===== hero ===== */
 .hero{position:relative;height:calc(100svh - var(--hh,170px) - var(--pb,0px));min-height:500px;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#3B4A2A}
@@ -211,19 +215,25 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
 
 /* ===== tablet ===== */
 @media(max-width:960px){
- .logo{height:80px}.hdr.small .logo{height:48px}
- .anchors{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);mask-image:linear-gradient(to left,#000 88%,transparent)}
- .anchors::-webkit-scrollbar{display:none}
+ .hdr{height:72px}.hdr.small{height:60px}
+ .bar{grid-template-columns:48px 1fr 48px;gap:8px}
+ .proto .pl{display:none}
+ .nav{display:none}
+ .disc{width:120px;height:120px;margin-top:6px}.disc img{width:78%}
+ .hdr.small .disc{width:88px;height:88px}
+ .menubtn,.mshop{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid #9AA095;background:#fff;color:#4A5244;cursor:pointer;text-decoration:none}
+ .mshop{border-color:var(--blue);color:var(--blue);justify-self:end}
+ .menubtn svg,.mshop svg{width:22px;height:22px}
+ .mnav{position:fixed;inset:0;z-index:70;background:#fff;padding:96px var(--pad) 40px;display:flex;flex-direction:column;gap:4px;transform:translateY(-100%);transition:transform .3s;visibility:hidden}
+ .mnav.open{transform:none;visibility:visible}
+ .mnav a{font-family:"Frank Ruhl Libre";font-size:28px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+ .mnav .close{position:absolute;top:18px;right:var(--pad);width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);font-size:22px;cursor:pointer}
  .cards3,.team,.quotes{grid-template-columns:1fr 1fr}
  .split,.visit .g,.season{grid-template-columns:1fr}
 }
 /* ===== phone ===== */
 @media(max-width:620px){
  body{font-size:16.5px}
- .bar{grid-template-columns:44px 1fr 44px}
- .logo{height:68px}.hdr.small .logo{height:44px}
- .bar>a:nth-child(2){justify-self:center}
- .veg{padding:0;width:44px;justify-content:center}.veg span{display:none}
  .cards3,.team,.quotes{grid-template-columns:1fr}
  .tile .ph{aspect-ratio:16/10}
  .railnav{display:none}
@@ -249,20 +259,27 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
   <symbol id="i-basket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6M9 14v3M15 14v3M12 14v3"/></g></symbol>
  </defs>
 </svg>
-<div class="proto">פרוטוטייפ לדוגמה · תמונות, אירועים ופרטי קשר יוחלפו בתוכן אמיתי</div>
+<div class="proto"><span class="pl">פרוטוטייפ לדוגמה · תמונות, אירועים ופרטי קשר יוחלפו בתוכן אמיתי · </span><a href="masa.html">לקונספט השני: מסע בגינה ←</a></div>
 
 <header class="hdr" id="hdr">
  <div class="wrap">
   <div class="bar">
-   <span aria-hidden="true"></span>
-   <a href="#top" aria-label="אדמת מרפא, לראש הדף"><img class="logo" src="assets/logo.png" alt="אדמת מרפא Healing Earth"></a>
-   <a class="veg end" data-shop href="#" aria-label="קניית ירקות וצמחים"><svg><use href="#i-basket"/></svg><span>קניית ירקות</span></a>
+   <button class="menubtn" id="menubtn" aria-label="תפריט" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <nav class="nav r" aria-label="ניווט בדף">
+    <a href="#what">מה קורה כאן</a><a href="#teams">ימי כיף לחברות</a><a href="#about">אודות</a>
+   </nav>
+   <a class="disc" href="#top" aria-label="אדמת מרפא, לראש הדף"><img src="assets/logo.png" alt="אדמת מרפא Healing Earth"></a>
+   <nav class="nav l" aria-label="עוד בדף">
+    <a class="shop" data-shop href="#"><svg><use href="#i-basket"/></svg>לחנות</a><a href="#community">הקהילה</a><a href="#people">הצוות</a><a href="#visit">צור קשר</a>
+   </nav>
+   <a class="mshop" data-shop href="#" aria-label="לחנות"><svg><use href="#i-basket"/></svg></a>
   </div>
-  <nav class="anchors" aria-label="ניווט בדף">
-   <a href="#what">מה קורה כאן</a><a href="#workshops">סדנאות</a><a href="#teams">לחברות</a><a href="#community">הקהילה</a><a href="#about">אודות</a><a href="#people">הצוות</a><a href="#visit">איך מגיעים</a>
-  </nav>
  </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="תפריט">
+ <button class="close" aria-label="סגירת התפריט">×</button>
+ <a href="#what">מה קורה כאן</a><a href="#workshops">סדנאות</a><a href="#teams">ימי כיף לחברות</a><a href="#about">אודות</a><a data-shop href="#">לחנות ↗</a><a href="#community">הקהילה</a><a href="#people">הצוות</a><a href="#visit">צור קשר</a>
+</nav>
 
 <main id="top">
  <section class="hero" aria-label="פתיחה">
@@ -515,13 +532,18 @@ document.querySelectorAll('form.nlf').forEach(n=>n.addEventListener('submit',e=>
  n.style.display='none';n.nextElementSibling.classList.add('show')}));
 
 /* sticky header shrink + active anchor */
-const hdr=document.getElementById('hdr'),nav=document.querySelector('.anchors');
-const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const hdr=document.getElementById('hdr');
+const links=[...document.querySelectorAll('.nav a[href^="#"]')].sort((a,b)=>document.querySelector(a.getAttribute('href')).offsetTop-document.querySelector(b.getAttribute('href')).offsetTop),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const pb=document.querySelector('.proto');const setHH=()=>{const r=document.documentElement.style;r.setProperty('--hh',hdr.offsetHeight+'px');r.setProperty('--pb',(pb?pb.offsetHeight:0)+'px')};setHH();addEventListener('resize',setHH);
 let last=-1;
 const onScroll=()=>{hdr.classList.toggle('small',scrollY>60);
  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<hdr.offsetHeight+80)cur=i});
- if(cur!==last){links.forEach((a,i)=>a.classList.toggle('on',i===cur));if(cur>=0&&nav.scrollWidth>nav.clientWidth){const a=links[cur];nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}last=cur}};
+ if(cur!==last){links.forEach((a,i)=>a.classList.toggle('on',i===cur));last=cur}};
+const mnav=document.getElementById('mnav'),mbtn=document.getElementById('menubtn');
+const setMenu=o=>{mnav.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mbtn.addEventListener('click',()=>setMenu(true));mnav.querySelector('.close').addEventListener('click',()=>setMenu(false));
+mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
