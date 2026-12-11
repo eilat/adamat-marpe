@@ -17,7 +17,7 @@ PICTURE: full-screen stations, photos of the beds, a path line at the bottom wit
 COLOUR and TYPE: white ground, olive for the company station, logo blue for links; Frank Ruhl Libre large, Assistant body.
 LAYOUT: one horizontal track of 100vw panels with snap; inside each, photo and text side by side, stacked on phones.
 */
-:root{--ink:#1F2A17;--mut:#5A6452;--ol:#3E5A1E;--ol2:#2F4716;--leaf:#9DC03C;--line:#E6E9E0;--soft:#F5F7F1;--tint:#EEF4E2;--acc:#2F6EB5;--tint2:#EAF1FA;--bd:#C9CFBF;--fh:"Frank Ruhl Libre",serif;--fb:"Assistant",system-ui,sans-serif;--pad:max(5vw,20px);--top:64px;--path:76px}
+:root{--a11y-b:calc(var(--path) + 14px);--ink:#1F2A17;--mut:#5A6452;--ol:#3E5A1E;--ol2:#2F4716;--leaf:#9DC03C;--line:#E6E9E0;--soft:#F5F7F1;--tint:#EEF4E2;--acc:#2F6EB5;--tint2:#EAF1FA;--bd:#C9CFBF;--fh:"Frank Ruhl Libre",serif;--fb:"Assistant",system-ui,sans-serif;--pad:max(5vw,20px);--top:64px;--path:76px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--fb);overflow:hidden}
@@ -42,11 +42,15 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .ph>svg,.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* top bar */
-.top{position:fixed;inset:var(--tb,0px) 0 auto;height:var(--top);z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);background:#fff;border-bottom:1px solid var(--line)}
-.top .logo{height:50px;width:auto}
-.top .shop{justify-self:end;color:var(--acc);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
-.top .shop svg{width:20px;height:20px}
-.top .other{font-size:14px;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}
+.top{position:fixed;inset:var(--tb,0px) 0 auto;height:var(--top);z-index:20;display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+.top .logo{height:50px;width:auto;flex:none}
+.tnav{flex:1;display:flex;gap:2px;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tnav a{flex:none;text-decoration:none;color:var(--mut);font-weight:400;padding:8px 11px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tnav a:hover{color:var(--ink);background:var(--soft)}
+.tnav a.on{color:var(--ol);background:var(--tint)}
+.tnav a svg{width:18px;height:18px;fill:none;stroke:currentColor}
+.tmenu{display:none}
 
 /* the track */
 .track{position:fixed;top:calc(var(--top) + var(--tb,0px));bottom:var(--path);inset-inline:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -179,7 +183,12 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
  :root{--top:58px;--path:64px}
  body{font-size:16.5px}
  .top .logo{height:42px}
- .top .other span{display:none}
+ .top{justify-content:space-between}
+ .tnav{display:none}
+ .tnav.open{display:flex;position:fixed;top:calc(var(--top) + var(--tb,0px));inset-inline:0;bottom:0;background:#fff;flex-direction:column;justify-content:flex-start;padding:16px var(--pad);z-index:40;overflow-y:auto}
+ .tnav.open a{font-size:22px;border-radius:0;border-bottom:1px solid var(--line);padding:12px 4px}
+ .tmenu{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--bd);background:#fff;color:var(--ink);cursor:pointer}
+ .tmenu svg{width:22px;height:22px}
  .in,.ws{grid-template-columns:1fr;align-content:start;gap:18px;padding-top:18px;padding-bottom:28px}
  .in .ph{height:34vh;order:-1}
  .gate .g{justify-content:flex-end;padding-bottom:40px}
@@ -200,7 +209,7 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
  .stops::before,.stops .fill{top:11px}
  .stops button{min-width:28px}
  .stops button i{width:16px;height:16px}
- .here{display:block;position:absolute;top:-30px;right:var(--pad);background:#fff;border-radius:99px;padding:2px 12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+ .here{display:block;position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:2px 12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
  .path .arr{width:40px;height:40px}
  .row2{grid-template-columns:1fr}
  .wa-float{width:52px;height:52px}
@@ -223,9 +232,9 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
 </svg>
 
 <header class="top">
- <span></span>
  <img class="logo" src="assets/logo.png" alt="אדמת מרפא Healing Earth">
- <a class="shop" data-shop href="#"><svg><use href="#i-basket"/></svg><span>לחנות</span></a>
+ <nav class="tnav" id="tnav" aria-label="תחנות"></nav>
+ <button class="tmenu" id="tmenu" aria-label="תפריט" aria-expanded="false" aria-controls="tnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <main class="track" id="track" tabindex="0" aria-label="מסע בגינה: החליקו או השתמשו בחיצים">
@@ -429,10 +438,16 @@ const stops=document.getElementById('stops'),fill=document.getElementById('fill'
 const prev=document.getElementById('prev'),next=document.getElementById('next');
 stops.insertAdjacentHTML('beforeend',sts.map((s,i)=>`<button data-go="${i}" aria-label="${esc(s.dataset.name)}"><i></i><span>${esc(s.dataset.name)}</span></button>`).join(''));
 const dots=[...stops.querySelectorAll('button')];
+const tnav=document.getElementById('tnav'),tmenu=document.getElementById('tmenu');
+tnav.innerHTML=sts.map((s,i)=>i?`<a href="#" data-go="${i}">${esc(s.dataset.name)}</a>`:'').join('')+`<a href="${esc(SHOP)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/></svg>לחנות</a>`;
+const tlinks=[...tnav.querySelectorAll('[data-go]')];
+const setT=o=>{tnav.classList.toggle('open',o);tmenu.setAttribute('aria-expanded',o)};
+tmenu.addEventListener('click',()=>setT(!tnav.classList.contains('open')));
+tnav.addEventListener('click',()=>setT(false));
 let cur=0;
 const go=i=>{i=Math.max(0,Math.min(sts.length-1,i));sts[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
 const mark=i=>{cur=i;dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i);d.toggleAttribute('aria-current',k===i)});
- fill.style.width=`calc(${i/(sts.length-1)} * (100% - 16px))`;here.textContent=sts[i].dataset.name;prev.disabled=i===0;next.disabled=i===sts.length-1};
+ fill.style.width=`calc(${i/(sts.length-1)} * (100% - 16px))`;here.textContent=sts[i].dataset.name;tlinks.forEach(a=>a.classList.toggle('on',+a.dataset.go===i));prev.disabled=i===0;next.disabled=i===sts.length-1};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(sts.indexOf(e.target))}),{root:track,threshold:.55});
 sts.forEach(s=>io.observe(s));mark(0);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(+b.dataset.go)}});
@@ -465,5 +480,6 @@ document.querySelectorAll('form.join').forEach(n=>n.addEventListener('submit',e=
  n.style.display='none';n.nextElementSibling.classList.add('show')}));
 }
 </script>
+<script src="assets/a11y.js"></script>
 </body>
 </html>
