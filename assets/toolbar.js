@@ -15,13 +15,13 @@
   {id:'forest',n:'יער ופשתן',v:{ink:'#1E2A22',mut:'#5C6459',ol:'#2F4A3A',ol2:'#223628',leaf:'#8CAB86',line:'#E9E4DA',soft:'#F5F0E8',tint:'#E6ECE2',tint2:'#F0E6DA',acc:'#9C7357',bd:'#D3CABB'}},
   {id:'olive',n:'זית ושמנת',v:{ink:'#26281C',mut:'#666553',ol:'#55602F',ol2:'#424B23',leaf:'#B4BA7E',line:'#EDE7DB',soft:'#F8F3EA',tint:'#F0E9D9',tint2:'#F4E6DC',acc:'#B9876B',bd:'#D9CFBE'}}
  ];
- var CONCEPTS=[{f:'index.html',n:'1 · דף גלילה'},{f:'masa.html',n:'2 · מסע בגינה'},{f:'sade.html',n:'3 · עמודת חול'}];
+ var CONCEPTS=[{f:'index.html',n:'1 · דף גלילה'},{f:'index-b.html',n:'1ב · הלבן עולה'},{f:'masa.html',n:'2 · מסע בגינה'},{f:'sade.html',n:'3 · עמודת חול'}];
  var KEY='am-tb',st={f:'frank',c:'orig',hide:false};
  try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in s)st[k]=s[k]}catch(e){}
  var q=new URLSearchParams(location.search);if(q.get('font'))st.f=q.get('font');if(q.get('color'))st.c=q.get('color');
  var save=function(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
  var root=document.documentElement;
- var here=/masa\.html/.test(location.pathname)?1:/sade\.html/.test(location.pathname)?2:0;
+ var pth=location.pathname,here=/index-b\.html/.test(pth)?1:/masa\.html/.test(pth)?2:/sade\.html/.test(pth)?3:0;
 
  function applyFont(){var f=FONTS.find(function(x){return x.id===st.f})||FONTS[0];st.f=f.id;
   var l=document.getElementById('tb-font');if(!l){l=document.createElement('link');l.rel='stylesheet';l.id='tb-font';document.head.appendChild(l)}

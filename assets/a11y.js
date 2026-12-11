@@ -34,6 +34,11 @@
   '<button type="button" data-t="font">גופן קריא</button><button type="button" data-reset>איפוס</button>'+
   '</div><div class="foot"><a href="#">הצהרת נגישות</a><button type="button" data-close style="min-height:40px;padding:6px 14px">סגירה</button></div>';
  document.body.appendChild(p);document.body.appendChild(btn);
+ var lbl=document.createElement('span');lbl.textContent='נגישות';
+ function place(){var slot=document.querySelector('[data-a11y-slot]');var ok=slot&&slot.offsetParent!==null;
+  if(ok&&btn.parentNode!==slot){slot.appendChild(btn);btn.appendChild(lbl);p.classList.add('slot')}
+  else if(!ok&&btn.parentNode!==document.body){document.body.appendChild(btn);if(lbl.parentNode)lbl.remove();p.classList.remove('slot')}}
+ place();window.addEventListener('resize',place);
 
  function apply(){
   ['contrast','gray','links','still','font'].forEach(function(k){root.classList.toggle('a-'+k,!!st[k]);var b=p.querySelector('[data-t='+k+']');if(b)b.setAttribute('aria-pressed',!!st[k])});

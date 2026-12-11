@@ -82,6 +82,11 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .three span{color:var(--mut);font-size:15px}
 .three i{font-style:normal;color:var(--ol);font-weight:700}
 
+
+/* station with a full-height photo */
+.wideimg .in{padding:0;gap:0;align-items:stretch;min-height:100%}
+.wideimg .in .ph{height:auto;min-height:100%;border-radius:0}
+.wideimg .txt{padding:clamp(24px,4vh,48px) var(--pad);align-self:center}
 /* station 3: workshops */
 .ws{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -191,6 +196,8 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
  .tmenu svg{width:22px;height:22px}
  .in,.ws{grid-template-columns:1fr;align-content:start;gap:18px;padding-top:18px;padding-bottom:28px}
  .in .ph{height:34vh;order:-1}
+ .wideimg .in .ph{height:46vh;min-height:0}
+ .wideimg .txt{padding:20px var(--pad) 28px}
  .gate .g{justify-content:flex-end;padding-bottom:56px}
  .cards{grid-template-columns:1fr}
  .cards .ev:nth-child(3){display:flex}
@@ -247,7 +254,7 @@ dialog::backdrop{background:rgba(20,25,15,.5)}
   </div>
  </section>
 
- <section class="st" data-name="הגינה" aria-label="מה קורה כאן">
+ <section class="st wideimg" data-name="הגינה" aria-label="מה קורה כאן">
   <div class="in">
    <div class="ph" data-img="tour" data-v="2"></div>
    <div class="txt">
